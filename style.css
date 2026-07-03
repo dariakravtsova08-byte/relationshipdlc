@@ -1,0 +1,2608 @@
+/* ===================================================
+   Relationship DLC
+   Pinterest Scrapbook Theme
+   Автор: Дарья Евгеньевна ❤️
+=================================================== */
+
+:root{
+
+    --bg:#fdf7f4;
+    --paper:#fffdf9;
+    --paper-dark:#f7efe8;
+
+    --pink:#ffd9e4;
+    --pink2:#f7cfd8;
+
+    --beige:#efe2d6;
+
+    --text:#5b4b4b;
+    --title:#463838;
+
+    --shadow:0 15px 35px rgba(0,0,0,.08);
+
+    --radius:28px;
+
+}
+
+*{
+
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+
+}
+
+html{
+
+    scroll-behavior:smooth;
+
+}
+
+body{
+
+    background:var(--bg);
+
+    color:var(--text);
+
+    font-family:"Montserrat",sans-serif;
+
+    overflow-x:hidden;
+
+    line-height:1.7;
+
+}
+
+/* ==========================================
+            PAPER BACKGROUND
+========================================== */
+
+body::before{
+
+    content:"";
+
+    position:fixed;
+
+    inset:0;
+
+    background:
+
+    radial-gradient(circle at 20% 20%,rgba(255,255,255,.5),transparent 30%),
+
+    radial-gradient(circle at 80% 10%,rgba(255,220,230,.45),transparent 28%),
+
+    radial-gradient(circle at 80% 90%,rgba(255,255,255,.5),transparent 35%),
+
+    radial-gradient(circle at 10% 80%,rgba(250,220,220,.45),transparent 35%);
+
+    z-index:-3;
+
+}
+
+body::after{
+
+    content:"";
+
+    position:fixed;
+
+    inset:0;
+
+    opacity:.12;
+
+    background-image:
+
+    repeating-linear-gradient(
+
+    45deg,
+
+    transparent,
+
+    transparent 2px,
+
+    rgba(0,0,0,.02) 3px,
+
+    rgba(0,0,0,.02) 4px
+
+    );
+
+    z-index:-2;
+
+}
+
+/* ==========================================
+              LOADER
+========================================== */
+
+#loader{
+
+    position:fixed;
+
+    inset:0;
+
+    background:#fff8fa;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    z-index:9999;
+
+    transition:.8s;
+
+}
+
+.loader-box{
+
+    width:min(450px,90%);
+
+    text-align:center;
+
+}
+
+.loader-box h1{
+
+    font-family:"Caveat",cursive;
+
+    font-size:72px;
+
+    color:#c9879d;
+
+    margin-bottom:10px;
+
+}
+
+.loader-box p{
+
+    margin-bottom:30px;
+
+}
+
+.loading-bar{
+
+    width:100%;
+
+    height:10px;
+
+    background:#f0d8df;
+
+    border-radius:100px;
+
+    overflow:hidden;
+
+}
+
+.loading-fill{
+
+    height:100%;
+
+    width:0%;
+
+    background:linear-gradient(90deg,#ffc5d6,#ffdbe7);
+
+    animation:loading 3s forwards;
+
+}
+
+.loader-box span{
+
+    display:block;
+
+    margin-top:20px;
+
+    color:#888;
+
+    font-size:.95rem;
+
+    letter-spacing:2px;
+
+}
+
+@keyframes loading{
+
+    to{
+
+        width:100%;
+
+    }
+
+}
+
+/* ==========================================
+                HERO
+========================================== */
+
+.hero{
+
+    min-height:100vh;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:70px 25px;
+
+    position:relative;
+
+}
+
+.hero-paper{
+
+    position:relative;
+
+    background:var(--paper);
+
+    max-width:850px;
+
+    width:100%;
+
+    padding:70px;
+
+    border-radius:20px;
+
+    box-shadow:var(--shadow);
+
+    text-align:center;
+
+    transform:rotate(-1deg);
+
+}
+
+.hero-paper::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:12px;
+
+    border:2px dashed #f2d8df;
+
+    border-radius:18px;
+
+    pointer-events:none;
+
+}
+
+.version{
+
+    color:#b38d96;
+
+    letter-spacing:5px;
+
+    text-transform:uppercase;
+
+    margin-bottom:20px;
+
+}
+
+.hero h1{
+
+    font-family:"Caveat",cursive;
+
+    font-size:96px;
+
+    line-height:1;
+
+    color:#c7859a;
+
+    margin-bottom:30px;
+
+}
+
+.subtitle{
+
+    max-width:600px;
+
+    margin:0 auto;
+
+    font-size:1.15rem;
+
+    color:#736464;
+
+}
+
+.hero button{
+
+    margin-top:45px;
+
+    border:none;
+
+    background:#f8d5df;
+
+    color:#6d5259;
+
+    font-size:1rem;
+
+    border-radius:50px;
+
+    padding:18px 45px;
+
+    cursor:pointer;
+
+    transition:.35s;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+}
+
+.hero button:hover{
+
+    transform:translateY(-5px);
+
+    background:#ffdfe8;
+
+}
+
+.credits{
+
+    margin-top:55px;
+
+    color:#8b7878;
+
+    font-size:.92rem;
+
+}
+/* ==========================================
+            FLOATING DECORATIONS
+========================================== */
+
+.floating-hearts{
+
+    position:absolute;
+
+    inset:0;
+
+    overflow:hidden;
+
+    pointer-events:none;
+
+}
+
+.floating-hearts span{
+
+    position:absolute;
+
+    font-size:28px;
+
+    opacity:.55;
+
+    animation:float 12s infinite ease-in-out;
+
+}
+
+.floating-hearts span:nth-child(1){
+
+    left:10%;
+    top:18%;
+    animation-delay:0s;
+
+}
+
+.floating-hearts span:nth-child(2){
+
+    left:85%;
+    top:12%;
+    animation-delay:2s;
+
+}
+
+.floating-hearts span:nth-child(3){
+
+    left:18%;
+    bottom:14%;
+    animation-delay:5s;
+
+}
+
+.floating-hearts span:nth-child(4){
+
+    right:10%;
+    bottom:18%;
+    animation-delay:7s;
+
+}
+
+.floating-hearts span:nth-child(5){
+
+    left:50%;
+    top:8%;
+    animation-delay:3s;
+
+}
+
+@keyframes float{
+
+    0%{
+
+        transform:translateY(0px) rotate(0deg);
+
+    }
+
+    50%{
+
+        transform:translateY(-20px) rotate(8deg);
+
+    }
+
+    100%{
+
+        transform:translateY(0px) rotate(0deg);
+
+    }
+
+}
+
+/* ==========================================
+                TAPE
+========================================== */
+
+.tape{
+
+    width:110px;
+
+    height:34px;
+
+    background:rgba(255,255,255,.55);
+
+    backdrop-filter:blur(4px);
+
+    position:absolute;
+
+    box-shadow:0 2px 6px rgba(0,0,0,.08);
+
+}
+
+.tape-left{
+
+    top:-14px;
+
+    left:40px;
+
+    transform:rotate(-10deg);
+
+}
+
+.tape-right{
+
+    top:-16px;
+
+    right:45px;
+
+    transform:rotate(11deg);
+
+}
+
+/* ==========================================
+                NAVIGATION
+========================================== */
+
+nav{
+
+    position:sticky;
+
+    top:0;
+
+    z-index:100;
+
+    backdrop-filter:blur(16px);
+
+    background:rgba(255,250,251,.75);
+
+    border-bottom:1px solid rgba(255,220,228,.5);
+
+}
+
+nav ul{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:35px;
+
+    list-style:none;
+
+    padding:18px;
+
+    flex-wrap:wrap;
+
+}
+
+nav a{
+
+    color:#806666;
+
+    text-decoration:none;
+
+    font-size:.95rem;
+
+    transition:.3s;
+
+    position:relative;
+
+}
+
+nav a::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    bottom:-6px;
+
+    width:0;
+
+    height:2px;
+
+    background:#f1b8c8;
+
+    transition:.35s;
+
+}
+
+nav a:hover::after{
+
+    width:100%;
+
+}
+
+nav a:hover{
+
+    color:#ca8ca0;
+
+}
+
+/* ==========================================
+                PAGES
+========================================== */
+
+.page{
+
+    padding:110px 20px;
+
+    display:flex;
+
+    justify-content:center;
+
+}
+
+.paper{
+
+    position:relative;
+
+    background:var(--paper);
+
+    width:min(1000px,100%);
+
+    padding:70px;
+
+    border-radius:22px;
+
+    box-shadow:var(--shadow);
+
+    transform:rotate(-0.7deg);
+
+}
+
+.paper:nth-child(even){
+
+    transform:rotate(.7deg);
+
+}
+
+.paper::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:14px;
+
+    border:2px dashed #f3dfe5;
+
+    border-radius:18px;
+
+    pointer-events:none;
+
+}
+
+.paper h2{
+
+    font-family:"Caveat",cursive;
+
+    text-align:center;
+
+    font-size:60px;
+
+    color:#c5859d;
+
+    margin-bottom:25px;
+
+}
+
+.paper h3{
+
+    text-align:center;
+
+    color:#846565;
+
+    margin-bottom:18px;
+
+}
+
+.section-description{
+
+    text-align:center;
+
+    color:#8b7a7a;
+
+    margin-bottom:45px;
+
+    max-width:650px;
+
+    margin-inline:auto;
+
+}
+
+/* ==========================================
+              POLAROID
+========================================== */
+
+.polaroid{
+
+    width:330px;
+
+    margin:45px auto;
+
+    background:white;
+
+    padding:16px 16px 30px;
+
+    border-radius:6px;
+
+    box-shadow:0 18px 35px rgba(0,0,0,.12);
+
+    transform:rotate(-3deg);
+
+    transition:.4s;
+
+}
+
+.polaroid:hover{
+
+    transform:rotate(0deg) scale(1.04);
+
+}
+
+.photo-placeholder{
+
+    width:100%;
+
+    aspect-ratio:1;
+
+    background:#f8ecef;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:60px;
+
+    border-radius:6px;
+
+}
+
+.polaroid p{
+
+    margin-top:18px;
+
+    text-align:center;
+
+    font-family:"Caveat",cursive;
+
+    font-size:28px;
+
+}
+
+/* ==========================================
+               CARDS
+========================================== */
+
+.cards{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+
+    gap:28px;
+
+    margin-top:45px;
+
+}
+
+.card{
+
+    background:#fff9fb;
+
+    border-radius:22px;
+
+    padding:45px 28px 28px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+    transition:.35s;
+
+    position:relative;
+
+}
+.card p{
+
+    margin:0;
+
+    line-height:1.7;
+
+}
+
+.card::before{
+
+    content:"♡";
+
+    position:absolute;
+
+    right:18px;
+
+    top:12px;
+
+    color:#f0b7c7;
+
+    font-size:20px;
+
+}
+
+.card:hover{
+
+    transform:translateY(-8px) rotate(-1deg);
+
+    box-shadow:0 20px 40px rgba(0,0,0,.12);
+
+}
+
+/* ==========================================
+              CHECKLIST
+========================================== */
+
+.checklist{
+
+    margin-top:45px;
+
+    text-align:center;
+
+    font-family:"Caveat",cursive;
+
+    font-size:34px;
+
+    color:#b97d8f;
+
+}
+
+.wish{
+
+    margin-top:35px;
+
+    text-align:center;
+
+    font-family:"Caveat",cursive;
+
+    font-size:34px;
+
+    color:#be7f92;
+
+}
+/* ==========================================
+            BUCKET LIST
+========================================== */
+
+.category{
+
+    margin-top:70px;
+
+}
+
+.category h3{
+
+    font-family:"Caveat",cursive;
+
+    font-size:42px;
+
+    text-align:left;
+
+    color:#c18499;
+
+    margin-bottom:18px;
+
+}
+
+.note{
+
+    font-family:"Caveat",cursive;
+
+    font-size:28px;
+
+    color:#9b7f86;
+
+    margin-bottom:25px;
+
+}
+
+.bucket-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+
+    gap:24px;
+
+}
+
+.bucket-card{
+
+    background:#fffafc;
+
+    border:2px solid #f8e3ea;
+
+    border-radius:22px;
+
+    padding:22px;
+
+    min-height:120px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    text-align:center;
+
+    font-size:1rem;
+
+    line-height:1.6;
+
+    transition:.35s;
+
+    cursor:pointer;
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.bucket-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:140px;
+
+    height:140px;
+
+    background:rgba(255,214,226,.18);
+
+    border-radius:50%;
+
+    top:-70px;
+
+    right:-70px;
+
+}
+
+.bucket-card:hover{
+
+    transform:translateY(-10px) rotate(-1deg);
+
+    box-shadow:0 18px 35px rgba(0,0,0,.1);
+
+    border-color:#f2bfd0;
+
+}
+
+blockquote{
+
+    margin-top:70px;
+
+    padding:35px;
+
+    border-left:6px solid #efbfd0;
+
+    background:#fff7f9;
+
+    border-radius:18px;
+
+    font-family:"Caveat",cursive;
+
+    font-size:34px;
+
+    color:#9c7380;
+
+    line-height:1.5;
+
+}
+
+/* ==========================================
+            PLACES
+========================================== */
+
+.place-card{
+
+    margin-top:35px;
+
+    background:#fff8fa;
+
+    border-radius:24px;
+
+    padding:35px;
+
+    box-shadow:0 12px 30px rgba(0,0,0,.08);
+
+    transition:.35s;
+
+    position:relative;
+
+}
+
+.place-card:hover{
+
+    transform:translateY(-8px);
+
+}
+
+.place-card h3{
+
+    margin-top:10px;
+
+    margin-bottom:12px;
+
+    text-align:left;
+
+    color:#7b6268;
+
+}
+
+.place-card p{
+
+    color:#8b7b7b;
+
+}
+
+/* ==========================================
+            MEMORY ITEMS
+========================================== */
+
+.memory-grid{
+
+    margin-top:45px;
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+
+    gap:24px;
+
+}
+
+.memory-card{
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:35px 20px;
+
+    text-align:center;
+
+    font-size:42px;
+
+    transition:.35s;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+}
+
+.memory-card span{
+
+    display:block;
+
+    margin-top:18px;
+
+    font-size:.95rem;
+
+    color:#7c6a6a;
+
+}
+
+.memory-card:hover{
+
+    transform:rotate(-2deg) scale(1.04);
+
+}
+
+/* ==========================================
+            AI CHAT
+========================================== */
+
+.ai-paper{
+
+    overflow:hidden;
+
+}
+
+.chat-window{
+
+    margin:45px auto;
+
+    max-width:700px;
+
+    background:#fff;
+
+    border-radius:24px;
+
+    padding:30px;
+
+    box-shadow:0 15px 35px rgba(0,0,0,.08);
+
+}
+
+.message{
+
+    display:flex;
+
+    gap:18px;
+
+    margin-bottom:24px;
+
+    align-items:flex-start;
+
+}
+
+.avatar{
+
+    width:52px;
+
+    height:52px;
+
+    border-radius:50%;
+
+    background:#ffe8ef;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:22px;
+
+}
+
+.bubble{
+
+    background:#fff8fb;
+
+    border-radius:20px;
+
+    padding:18px 24px;
+
+    flex:1;
+
+    line-height:1.7;
+
+}
+
+.ai .bubble{
+
+    background:#ffeef4;
+
+}
+
+.photo-polaroid{
+
+    width:360px;
+
+    margin:60px auto 20px;
+
+    background:white;
+
+    padding:16px 16px 40px;
+
+    border-radius:8px;
+
+    transform:rotate(-3deg);
+
+    box-shadow:0 20px 40px rgba(0,0,0,.12);
+
+}
+
+.big-photo{
+
+    aspect-ratio:1;
+
+    font-size:70px;
+
+    flex-direction:column;
+
+    gap:15px;
+
+}
+
+.photo-sign{
+
+    display:block;
+
+    text-align:center;
+
+    margin-top:20px;
+
+    font-family:"Caveat",cursive;
+
+    font-size:28px;
+
+    color:#8f6c75;
+
+}
+
+/* ==========================================
+            FINAL PAGE
+========================================== */
+
+.final-paper{
+
+    text-align:center;
+
+}
+
+.final-paper h2{
+
+    font-size:72px;
+
+    line-height:1.2;
+
+}
+
+.final-paper h3{
+
+    margin-top:30px;
+
+    font-size:36px;
+
+    font-weight:500;
+
+}
+
+.final-paper span{
+
+    color:#cb88a0;
+
+}
+
+.final-text{
+
+    margin:45px auto;
+
+    max-width:650px;
+
+    font-size:1.15rem;
+
+    color:#7d6a6a;
+
+}
+
+.heart-divider{
+
+    font-size:34px;
+
+    color:#e4a5b8;
+
+    margin:30px 0;
+
+    letter-spacing:10px;
+
+}
+
+.signature{
+
+    font-family:"Caveat",cursive;
+
+    font-size:40px;
+
+    color:#b47b8d;
+
+}
+
+footer{
+
+    padding:40px;
+
+    text-align:center;
+
+    color:#9d8a8a;
+
+    font-size:.9rem;
+
+}
+/* ==========================================
+            SCROLL ANIMATION
+========================================== */
+
+.page{
+
+    opacity:0;
+
+    transform:translateY(70px);
+
+    transition:1s ease;
+
+}
+
+.page.show{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+}
+
+/* ==========================================
+            SOFT DECORATIONS
+========================================== */
+
+.paper::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:140px;
+
+    height:140px;
+
+    right:-45px;
+
+    bottom:-45px;
+
+    background:radial-gradient(circle,
+    rgba(255,215,228,.35),
+    transparent 70%);
+
+    pointer-events:none;
+
+}
+
+.card::after{
+
+    content:"🌸";
+
+    position:absolute;
+
+    left:18px;
+
+    bottom:14px;
+
+    opacity:.18;
+
+    font-size:28px;
+
+}
+
+.bucket-card::after{
+
+    content:"♡";
+
+    position:absolute;
+
+    left:16px;
+
+    top:12px;
+
+    color:#efbfd0;
+
+    opacity:.6;
+
+}
+
+.place-card::before{
+
+    content:"📍";
+
+    position:absolute;
+
+    right:22px;
+
+    top:18px;
+
+    font-size:22px;
+
+    opacity:.5;
+
+}
+
+.memory-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:55px;
+
+    height:18px;
+
+    background:rgba(255,255,255,.65);
+
+    top:-8px;
+
+    left:50%;
+
+    transform:translateX(-50%) rotate(-4deg);
+
+    border-radius:3px;
+
+    box-shadow:0 2px 4px rgba(0,0,0,.05);
+
+}
+
+/* ==========================================
+            BUTTON EFFECTS
+========================================== */
+
+button{
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+button::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:-120%;
+
+    top:0;
+
+    width:100%;
+
+    height:100%;
+
+    background:linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,.7),
+        transparent
+    );
+
+    transition:.7s;
+
+}
+
+button:hover::before{
+
+    left:120%;
+
+}
+
+/* ==========================================
+            SELECTION
+========================================== */
+
+::selection{
+
+    background:#ffd7e4;
+
+    color:#6b565c;
+
+}
+
+/* ==========================================
+            SCROLLBAR
+========================================== */
+
+::-webkit-scrollbar{
+
+    width:12px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#fff6f8;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#f4c8d5;
+
+    border-radius:50px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#e7b4c4;
+
+}
+
+/* ==========================================
+            PHOTO PLACEHOLDER
+========================================== */
+
+.photo-placeholder{
+
+    overflow:hidden;
+
+}
+
+.photo-placeholder img{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+
+}
+
+/* ==========================================
+            MOBILE
+========================================== */
+
+@media(max-width:900px){
+
+.hero-paper{
+
+padding:45px 30px;
+
+}
+
+.hero h1{
+
+font-size:64px;
+
+}
+
+.paper{
+
+padding:45px 25px;
+
+}
+
+.paper h2{
+
+font-size:46px;
+
+}
+
+.category h3{
+
+font-size:34px;
+
+}
+
+.final-paper h2{
+
+font-size:48px;
+
+}
+
+.photo-polaroid{
+
+width:100%;
+
+}
+
+}
+
+@media(max-width:700px){
+
+nav ul{
+
+gap:18px;
+
+}
+
+nav a{
+
+font-size:.82rem;
+
+}
+
+.cards{
+
+grid-template-columns:1fr;
+
+}
+
+.bucket-grid{
+
+grid-template-columns:1fr;
+
+}
+
+.memory-grid{
+
+grid-template-columns:1fr;
+
+}
+
+.hero button{
+
+width:100%;
+
+}
+
+.hero-paper{
+
+transform:none;
+
+}
+
+.paper{
+
+transform:none;
+
+}
+
+.polaroid{
+
+width:100%;
+
+}
+
+.loader-box h1{
+
+font-size:54px;
+
+}
+
+}
+
+@media(max-width:500px){
+
+.hero{
+
+padding:40px 15px;
+
+}
+
+.hero h1{
+
+font-size:52px;
+
+}
+
+.subtitle{
+
+font-size:1rem;
+
+}
+
+.paper{
+
+padding:35px 18px;
+
+}
+
+.paper h2{
+
+font-size:40px;
+
+}
+
+.final-paper h2{
+
+font-size:40px;
+
+}
+
+.signature{
+
+font-size:30px;
+
+}
+
+}
+
+/* ==========================================
+            FLOATING ANIMATION
+========================================== */
+
+@keyframes gentleFloat{
+
+0%{
+
+transform:translateY(0px);
+
+}
+
+50%{
+
+transform:translateY(-8px);
+
+}
+
+100%{
+
+transform:translateY(0px);
+
+}
+
+}
+
+.polaroid,
+.photo-polaroid{
+
+animation:gentleFloat 6s ease-in-out infinite;
+
+}
+
+.card:nth-child(even){
+
+transform:rotate(1deg);
+
+}
+
+.card:nth-child(odd){
+
+transform:rotate(-1deg);
+
+}
+
+.card:hover{
+
+transform:translateY(-10px) rotate(0deg);
+
+}
+
+.bucket-card:nth-child(3n){
+
+transform:rotate(.8deg);
+
+}
+
+.bucket-card:nth-child(2n){
+
+transform:rotate(-.8deg);
+
+}
+
+.bucket-card:hover{
+
+transform:translateY(-10px) rotate(0deg);
+
+}
+
+/* ==========================================
+            END
+========================================== */
+/* ==========================================
+        JS Classes
+========================================== */
+
+.done{
+
+background:#ffe6ef;
+
+border-color:#d98ea9;
+
+transform:scale(1.03);
+
+}
+
+.done::after{
+
+content:"✓";
+
+position:absolute;
+
+right:16px;
+
+bottom:14px;
+
+font-size:20px;
+
+color:#b96b84;
+
+}
+
+.selected{
+
+transform:rotate(-2deg) scale(1.05);
+
+box-shadow:0 20px 40px rgba(0,0,0,.15);
+
+}
+
+.floatingHeart{
+
+position:fixed;
+
+bottom:-50px;
+
+pointer-events:none;
+
+z-index:999;
+
+animation:heartFloat linear forwards;
+
+opacity:.8;
+
+}
+
+@keyframes heartFloat{
+
+0%{
+
+transform:translateY(0) rotate(0deg);
+
+opacity:0;
+
+}
+
+10%{
+
+opacity:.8;
+
+}
+
+100%{
+
+transform:translateY(-110vh) rotate(360deg);
+
+opacity:0;
+
+}
+
+}
+/* ==========================================
+            FAVORITES
+========================================== */
+
+.favorite-btn{
+
+    position:absolute;
+
+    top:14px;
+
+    right:16px;
+
+    border:none;
+
+    background:none;
+
+    cursor:pointer;
+
+    font-size:24px;
+
+    color:#d7b8c2;
+
+    transition:.25s;
+
+}
+
+.favorite-btn:hover{
+
+    transform:scale(1.2);
+
+    color:#e8a0b7;
+
+}
+
+.favorite-btn.active{
+
+    color:#ff7da5;
+
+}
+.category-progress{
+
+    display:flex;
+
+    justify-content:flex-end;
+
+    align-items:center;
+
+    margin-bottom:18px;
+
+    color:#9b8088;
+
+    font-size:.95rem;
+
+}
+
+.progress-value{
+
+    margin-left:8px;
+
+    font-weight:600;
+
+    color:#d1839b;
+
+}
+.future-note{
+
+    margin-top:-10px;
+
+    margin-bottom:18px;
+
+    font-family:"Caveat",cursive;
+
+    font-size:24px;
+
+    color:#a28a92;
+
+}
+.bucket-card.selected{
+
+    background:#ffeef4;
+
+    border-color:#efadc4;
+
+    transform:translateY(-6px);
+
+    box-shadow:0 15px 30px rgba(0,0,0,.08);
+
+}
+
+.bucket-card.selected::after{
+
+    content:"✓";
+
+    position:absolute;
+
+    right:16px;
+
+    bottom:12px;
+
+    font-size:18px;
+
+    color:#c46d89;
+
+}
+.favorite-btn.active{
+
+    animation:heartPop .3s ease;
+
+}
+
+@keyframes heartPop{
+
+0%{
+
+transform:scale(.7);
+
+}
+
+60%{
+
+transform:scale(1.35);
+
+}
+
+100%{
+
+transform:scale(1);
+
+}
+
+}
+.chat-header{
+
+display:flex;
+
+align-items:center;
+
+gap:8px;
+
+margin-bottom:30px;
+
+padding-bottom:15px;
+
+border-bottom:1px solid #ececec;
+
+font-size:.9rem;
+
+color:#777;
+
+}
+
+.chat-dot{
+
+width:12px;
+
+height:12px;
+
+border-radius:50%;
+
+}
+
+.red{
+
+background:#ff5f57;
+
+}
+
+.yellow{
+
+background:#febc2e;
+
+}
+
+.green{
+
+background:#28c840;
+
+}
+/* ==========================================
+            OVERALL PROGRESS
+========================================== */
+
+.overall-progress{
+
+    margin-top:80px;
+
+    background:#fff9fb;
+
+    border:2px solid #f5d8e3;
+
+    border-radius:28px;
+
+    padding:45px;
+
+    box-shadow:0 15px 35px rgba(0,0,0,.08);
+
+}
+
+.overall-progress h3{
+
+    text-align:center;
+
+    font-family:"Caveat",cursive;
+
+    font-size:42px;
+
+    color:#c77d95;
+
+    margin-bottom:35px;
+
+}
+
+.progress-bar{
+
+    width:100%;
+
+    height:22px;
+
+    background:#f3e4ea;
+
+    border-radius:50px;
+
+    overflow:hidden;
+
+    margin-bottom:20px;
+
+}
+
+.progress-fill{
+
+    width:0%;
+
+    height:100%;
+
+    border-radius:50px;
+
+    background:linear-gradient(
+        90deg,
+        #ffc9da,
+        #f7a8c1,
+        #ea8ca9
+    );
+
+    transition:1s ease;
+
+}
+
+.overall-percent{
+
+    text-align:center;
+
+    font-size:34px;
+
+    font-weight:700;
+
+    color:#d47c98;
+
+    margin-bottom:40px;
+
+}
+
+.category-summary{
+
+    display:grid;
+
+    gap:14px;
+
+    margin-bottom:40px;
+
+}
+
+.category-summary div{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    background:white;
+
+    padding:14px 18px;
+
+    border-radius:16px;
+
+    box-shadow:0 6px 15px rgba(0,0,0,.05);
+
+}
+
+.category-summary span{
+
+    color:#d77e99;
+
+    font-weight:600;
+
+}
+
+.overall-text{
+
+    text-align:center;
+
+    font-family:"Caveat",cursive;
+
+    font-size:32px;
+
+    color:#9d7c85;
+
+    margin-top:35px;
+
+    line-height:1.5;
+
+}
+
+.remaining{
+
+    margin-top:35px;
+
+    text-align:center;
+
+    font-size:1.1rem;
+
+    color:#806e74;
+
+}
+
+.remaining strong{
+
+    display:block;
+
+    margin-top:12px;
+
+    font-size:1.4rem;
+
+    color:#d27796;
+
+}
+/* ==========================================
+        PLACES FLIP CARDS v2
+========================================== */
+
+.place-card{
+
+    perspective:1800px;
+
+    background:transparent;
+
+    box-shadow:none;
+
+    padding:0;
+
+    min-height:220px;
+
+}
+
+.place-card-inner{
+
+    position:relative;
+
+    width:100%;
+
+    min-height:220px;
+
+    transition:transform .9s cubic-bezier(.22,.61,.36,1);
+
+    transform-style:preserve-3d;
+
+}
+
+.place-card:hover .place-card-inner{
+
+    transform:rotateY(180deg);
+
+}
+
+.place-front,
+.place-back{
+
+    position:absolute;
+
+    inset:0;
+
+    border-radius:24px;
+
+    background:#fffafc;
+
+    box-shadow:0 18px 40px rgba(0,0,0,.08);
+
+    padding:34px;
+
+    backface-visibility:hidden;
+
+    -webkit-backface-visibility:hidden;
+
+}
+
+.place-front{
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+}
+
+.place-back{
+
+    transform:rotateY(180deg);
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:28px;
+
+}
+
+.place-text{
+
+    flex:1;
+
+    min-width:0;
+
+}
+
+.place-back h3{
+
+    text-align:left;
+
+    margin-bottom:14px;
+
+}
+
+.place-back p{
+
+    line-height:1.8;
+
+    color:#7b6a6f;
+
+}
+
+/* ==========================================
+            PHOTO
+========================================== */
+
+.place-photo{
+
+    width:180px;
+
+    flex-shrink:0;
+
+}
+
+.place-photo img{
+
+    width:100%;
+
+    aspect-ratio:3/4;
+
+    object-fit:cover;
+
+    border-radius:10px;
+
+    background:#f7e7ec;
+
+    border:10px solid white;
+
+    box-shadow:0 18px 35px rgba(0,0,0,.18);
+
+    transition:.45s;
+
+    transform:rotate(3deg);
+
+}
+
+.place-card:hover .place-photo img{
+
+    transform:rotate(0deg) scale(1.04);
+
+}
+
+/* ==========================================
+        POLAROID TAPE
+========================================== */
+
+.place-photo{
+
+    position:relative;
+
+}
+
+.place-photo::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:72px;
+
+    height:22px;
+
+    background:rgba(255,255,255,.72);
+
+    top:-10px;
+
+    left:50%;
+
+    transform:translateX(-50%) rotate(-6deg);
+
+    border-radius:3px;
+
+    z-index:3;
+
+    box-shadow:0 2px 5px rgba(0,0,0,.08);
+
+}
+
+/* ==========================================
+        SHADOW
+========================================== */
+
+.place-front::after,
+.place-back::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    border-radius:24px;
+
+    pointer-events:none;
+
+    border:2px dashed rgba(238,205,216,.6);
+
+}
+
+/* ==========================================
+        MOBILE
+========================================== */
+
+@media(max-width:760px){
+
+.place-back{
+
+flex-direction:column;
+
+align-items:flex-start;
+
+}
+
+.place-photo{
+
+width:100%;
+
+max-width:230px;
+
+margin:auto;
+
+}
+
+}
+/* ==========================================
+        POLAROID PHOTO
+========================================== */
+
+.polaroid-photo{
+
+    background:white;
+
+    padding:12px;
+
+    border-radius:6px;
+
+    box-shadow:0 18px 40px rgba(0,0,0,.18);
+
+    transform:rotate(4deg);
+
+    transition:.45s;
+
+    position:relative;
+
+}н
+
+.polaroid-photo img{
+
+    width:100%;
+
+    aspect-ratio:3/4;
+
+    object-fit:cover;
+
+    display:block;
+
+    border-radius:4px;
+
+}
+
+.place-card:hover .polaroid-photo{
+
+    transform:rotate(0deg) scale(1.05);
+
+}
+.polaroid-photo::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:70px;
+
+    height:18px;
+
+    left:50%;
+
+    top:-8px;
+
+    transform:translateX(-50%) rotate(-6deg);
+
+    background:rgba(255,255,255,.65);
+
+    backdrop-filter:blur(3px);
+
+    border-radius:3px;
+
+    box-shadow:0 2px 5px rgba(0,0,0,.08);
+
+}
+
+.polaroid-photo::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    border-radius:6px;
+
+    border:1px solid rgba(230,220,223,.6);
+
+    pointer-events:none;
+
+}
+.place-card:hover .polaroid-photo{
+
+    animation:photoSwing .8s ease;
+
+}
+
+@keyframes photoSwing{
+
+0%{
+
+transform:rotate(8deg);
+
+}
+
+35%{
+
+transform:rotate(-5deg);
+
+}
+
+65%{
+
+transform:rotate(2deg);
+
+}
+
+100%{
+
+transform:rotate(0deg) scale(1.05);
+
+}
+
+}
+.photo-polaroid img{
+
+    width:100%;
+
+    display:block;
+
+    aspect-ratio:4/5;
+
+    object-fit:cover;
+
+    border-radius:6px;
+
+}
+/* ==========================================
+        AI POLAROID
+========================================== */
+
+.ai-polaroid{
+
+    position:relative;
+
+    width:min(320px,100%);
+
+    margin:40px auto 0;
+
+    background:#fff;
+
+    padding:14px 14px 26px;
+
+    border-radius:8px;
+
+    box-shadow:0 20px 45px rgba(0,0,0,.15);
+
+    transition:.4s;
+
+}
+
+.ai-polaroid:hover{
+
+    transform:translateY(-6px);
+
+    box-shadow:0 28px 55px rgba(0,0,0,.18);
+
+}
+
+.ai-polaroid img{
+
+    width:100%;
+
+    display:block;
+
+    aspect-ratio:4/5;
+
+    object-fit:cover;
+
+    border-radius:4px;
+
+}
+
+.ai-caption{
+
+    margin-top:14px;
+
+    text-align:center;
+
+    font-family:"Caveat",cursive;
+
+    font-size:1.6rem;
+
+    color:#8e737b;
+
+}
+
+.ai-tape{
+
+    position:absolute;
+
+    top:-10px;
+
+    left:50%;
+
+    transform:translateX(-50%) rotate(-4deg);
+
+    width:90px;
+
+    height:24px;
+
+    background:rgba(255,255,255,.75);
+
+    backdrop-filter:blur(4px);
+
+    border-radius:4px;
+
+    box-shadow:0 2px 6px rgba(0,0,0,.08);
+
+}
+.ai-polaroid img{
+
+    transition:transform .45s ease;
+
+}
+
+.ai-polaroid:hover img{
+
+    transform:scale(1.03);
+
+}
+/* ==========================================
+        AI PHOTO APPEAR
+========================================== */
+
+.hidden-photo{
+
+    opacity:0;
+
+    transform:translateY(30px);
+
+}
+
+.show-photo{
+
+    animation:photoAppear .8s ease forwards;
+
+}
+
+@keyframes photoAppear{
+
+0%{
+
+opacity:0;
+
+transform:translateY(30px) scale(.96);
+
+}
+
+60%{
+
+opacity:1;
+
+transform:translateY(-6px) scale(1.01);
+
+}
+
+100%{
+
+opacity:1;
+
+transform:translateY(0) scale(1);
+
+}
+
+}
